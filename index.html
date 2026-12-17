@@ -1,0 +1,79 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Unit 8 · Applications of Integration · AP Calculus BC</title>
+<meta name="description" content="Learn AP Calculus BC Unit 8 with 3D figures you can turn, then test yourself on a bank of hard exam-level questions.">
+<meta property="og:title" content="Unit 8 · Applications of Integration">
+<meta property="og:description" content="Learn it with 3D figures, then test it with hard AP Calculus BC questions.">
+<link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="assets/css/style.css">
+<script type="importmap">{ "imports": { "three": "./assets/vendor/three/three.module.js", "three/addons/": "./assets/vendor/three/addons/" } }</script>
+</head>
+<body>
+<header class="topbar">
+  <a class="brand" href="./"><b>Unit 8</b><span>Calc BC · Integration</span></a>
+  <nav class="topnav"><a href="./" aria-current="page">Home</a><a href="learn.html">Learn</a><a href="practice.html">Practice</a></nav>
+</header>
+
+<main>
+  <section class="hero">
+    <div>
+      <span class="kicker">AP Calculus BC · Unit 8</span>
+      <h1 style="margin-top:1.1rem">Applications of <em>Integration</em></h1>
+      <p class="lede">Every topic in this unit is the same idea: cut a thing into thin slices and add them up. Learn it step by step with figures you can turn, then prove it on hard exam questions.</p>
+      <div class="hero-actions">
+        <a class="btn" href="learn.html">Start learning <span class="arrow">→</span></a>
+        <a class="btn ghost" href="practice.html">Go to practice</a>
+      </div>
+    </div>
+    <div class="hero-stage" id="hero">
+      <div class="cap"><span>Σ πr²Δx → ∫ πr² dx</span><span>drag to turn</span></div>
+    </div>
+  </section>
+
+  <section class="paths">
+    <a class="path" href="learn.html">
+      <span class="kicker">Part one</span>
+      <h2>Learn it</h2>
+      <p>Ten short lessons, one idea at a time. Each has a figure, a worked example, the traps, and a quick check.</p>
+      <span class="go">Open the study guide <span class="arrow">→</span></span>
+    </a>
+    <a class="path dark" href="practice.html">
+      <span class="kicker">Part two</span>
+      <h2>Test it</h2>
+      <p>A bank of 62 hard, exam-level questions, calculator and no-calculator, with a worked solution for every one.</p>
+      <span class="go">Open the question bank <span class="arrow">→</span></span>
+    </a>
+  </section>
+
+  <section class="contents">
+    <h2>What's inside</h2>
+    <ul class="toc-grid">
+      <li><a href="learn.html#idea"><span>00</span><b>Add up thin slices</b></a></li>
+      <li><a href="learn.html#avg"><span>8.1</span><b>Average value</b></a></li>
+      <li><a href="learn.html#motion"><span>8.2</span><b>Position, velocity, distance</b></a></li>
+      <li><a href="learn.html#accum"><span>8.3</span><b>Rate in, rate out</b></a></li>
+      <li><a href="learn.html#area-dx"><span>8.4</span><b>Area: top − bottom</b></a></li>
+      <li><a href="learn.html#area-dy"><span>8.5</span><b>Area: right − left</b></a></li>
+      <li><a href="learn.html#cross"><span>8.7</span><b>Known cross sections</b></a></li>
+      <li><a href="learn.html#disk"><span>8.9</span><b>Disk method</b></a></li>
+      <li><a href="learn.html#washer"><span>8.11</span><b>Washers, any axis</b></a></li>
+      <li><a href="learn.html#arc"><span>8.13</span><b>Arc length (BC)</b></a></li>
+      <li><a href="learn.html#mistakes"><span>!!</span><b>Mistakes that cost points</b></a></li>
+      <li><a href="learn.html#final"><span>✓</span><b>Final self-test</b></a></li>
+    </ul>
+  </section>
+</main>
+
+<footer class="foot"><span>Unit 8 · Applications of Integration</span><span>Works on phones too. Share the link.</span></footer>
+
+<script type="module">
+  import { sliceStack } from './assets/js/viz3d.js';
+  sliceStack(document.getElementById('hero'), { hero: true });
+  const topbar = document.querySelector('.topbar');
+  addEventListener('scroll', () => topbar.classList.toggle('scrolled', scrollY > 8), { passive: true });
+</script>
+</body>
+</html>

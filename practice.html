@@ -1,0 +1,55 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Practice · Unit 8 Applications of Integration</title>
+<meta name="description" content="A bank of hard AP Calculus BC Unit 8 questions with full worked solutions.">
+<link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="assets/vendor/katex/katex.min.css">
+<link rel="stylesheet" href="assets/css/style.css">
+</head>
+<body>
+<header class="topbar">
+  <a class="brand" href="./"><b>Unit 8</b><span>Calc BC · Integration</span></a>
+  <nav class="topnav"><a href="./">Home</a><a href="learn.html">Learn</a><a href="practice.html" aria-current="page">Practice</a></nav>
+</header>
+
+<main class="practice">
+  <header class="practice-head">
+    <span class="kicker">Question bank · hard only</span>
+    <h1>Practice like it's the exam</h1>
+    <p class="lede">Questions at the level the AP (Advanced Placement) exam actually tests, each with a full solution and the reason behind every wrong choice. Work on paper first. Your progress stays saved in this browser.</p>
+  </header>
+
+  <div class="statline">
+    <div class="stat"><b id="s-done">0</b><span>answered</span></div>
+    <div class="stat"><b id="s-right">0</b><span>right</span></div>
+    <div class="stat"><b id="s-acc">–</b><span>accuracy</span></div>
+    <div class="stat"><b id="s-total">0</b><span>in bank</span></div>
+  </div>
+
+  <div class="filters">
+    <div class="filter-row" id="f-topic"><span class="lab">Topic</span></div>
+    <div class="filter-row" id="f-calc"><span class="lab">Calculator</span>
+      <button class="chip on" data-v="all" type="button">Either</button><button class="chip" data-v="no" type="button">No calculator</button><button class="chip" data-v="yes" type="button">Calculator</button>
+    </div>
+    <div class="filter-row" id="f-show"><span class="lab">Show</span>
+      <button class="chip on" data-v="all" type="button">All</button><button class="chip" data-v="new" type="button">Not tried</button><button class="chip" data-v="missed" type="button">Missed</button>
+    </div>
+  </div>
+
+  <article class="qcard" id="card" aria-live="polite"></article>
+
+  <div class="dots" id="dots" aria-label="Jump to a question"></div>
+  <p class="dots-legend">Each square is a question in the current filter. Green right, red missed.</p>
+  <p style="margin-top:2.4rem"><button class="btn ghost small" id="reset" type="button">Reset my progress</button></p>
+</main>
+
+<footer class="foot"><span>Unit 8 · Applications of Integration</span><span>Calculator answers are rounded to three decimals, as the AP exam expects.</span></footer>
+
+<script src="assets/vendor/katex/katex.min.js"></script>
+<script src="assets/vendor/katex/auto-render.min.js"></script>
+<script type="module" src="assets/js/practice.js"></script>
+</body>
+</html>

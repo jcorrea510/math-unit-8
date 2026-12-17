@@ -1,0 +1,596 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Learn · Unit 8 Applications of Integration</title>
+<meta name="description" content="A slow, visual study guide to AP Calculus BC Unit 8: average value, motion, accumulation, area, cross sections, disks, washers and arc length.">
+<link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="assets/vendor/katex/katex.min.css">
+<link rel="stylesheet" href="assets/css/style.css">
+<script type="importmap">{ "imports": { "three": "./assets/vendor/three/three.module.js", "three/addons/": "./assets/vendor/three/addons/" } }</script>
+</head>
+<body>
+<div class="readbar" id="readbar"></div>
+<header class="topbar">
+  <a class="brand" href="./"><b>Unit 8</b><span>Calc BC · Integration</span></a>
+  <nav class="topnav"><a href="./">Home</a><a href="learn.html" aria-current="page">Learn</a><a href="practice.html">Practice</a></nav>
+</header>
+
+<div class="learn-wrap">
+  <aside class="sidenav" aria-label="Lessons">
+    <ol>
+      <li class="group">Accumulation</li>
+      <li><a href="#idea"><span>00</span>The one big idea</a></li>
+      <li><a href="#avg"><span>8.1</span>Average value</a></li>
+      <li><a href="#motion"><span>8.2</span>Motion</a></li>
+      <li><a href="#accum"><span>8.3</span>Rate in, rate out</a></li>
+      <li class="group">Area</li>
+      <li><a href="#area-dx"><span>8.4</span>Area with dx</a></li>
+      <li><a href="#area-dy"><span>8.5</span>Area with dy</a></li>
+      <li class="group">Volume</li>
+      <li><a href="#cross"><span>8.7</span>Cross sections</a></li>
+      <li><a href="#disk"><span>8.9</span>Disks</a></li>
+      <li><a href="#washer"><span>8.11</span>Washers</a></li>
+      <li class="group">BC only</li>
+      <li><a href="#arc"><span>8.13</span>Arc length</a></li>
+      <li class="group">Finish</li>
+      <li><a href="#mistakes"><span>!!</span>Mistakes to avoid</a></li>
+      <li><a href="#final"><span>✓</span>Final self-test</a></li>
+    </ol>
+  </aside>
+
+  <main class="doc">
+    <header class="doc-head">
+      <span class="kicker">AP Calculus BC · Unit 8</span>
+      <h1>Applications of Integration</h1>
+      <p class="lede">One idea at a time. Each lesson teaches with a made-up example and a figure you can turn, then checks you with a few questions. The last section re-tests everything with no hints.</p>
+      <p class="muted">AP = Advanced Placement. FRQ = free-response question. MCQ = multiple-choice question. You can drag every 3D figure to turn it.</p>
+    </header>
+
+    <!-- ===================================================== 00 -->
+    <section class="lesson" id="idea">
+      <div class="lesson-head">
+        <span class="tag"><b>00</b> · before anything else</span>
+        <h2>Add up thin slices</h2>
+      </div>
+      <p>Every topic in this unit is the same move. You can't measure the whole thing at once, so you cut it into very thin pieces, find the size of <em>one</em> piece, and add the pieces up.</p>
+      <p>A can (a cylinder) is easy: every slice is the same, so volume is area × height. A vase is harder, because the slices change size. So cut it into slices of thickness \(\Delta x\) (a small change in \(x\)). One slice has volume about \(A(x)\cdot\Delta x\), where \(A(x)\) is the area of that one slice. Add them all: that is a Riemann sum. Make the slices infinitely thin and the sum becomes an integral.</p>
+
+      <div class="keybox">
+        <span class="label">The whole unit in one line</span>
+        \[ \text{Total} = \int_a^b (\text{size of one slice})\, dx \]
+        <p>\(dx\) means a tiny change in \(x\): the slice's thickness. Every method in this unit only changes what "size of one slice" is.</p>
+      </div>
+
+      <figure class="fig wide" data-viz="slices">
+        <div class="fig-stage"><div class="readout"></div><span class="hint">drag to turn</span></div>
+        <div class="fig-controls">
+          <label class="ctl">slices <input type="range" name="n" min="3" max="80" value="6"><output name="n"></output></label>
+          <div class="legend"><span><i style="background:#5ec8bf"></i>disks</span><span><i style="background:#2a5c58"></i>exact solid</span></div>
+        </div>
+        <figcaption class="fig-cap">Slide up the number of slices. The sum of the disk volumes, <b>Σ πr²Δh</b>, closes in on the exact integral. That is all an integral is.</figcaption>
+      </figure>
+
+      <table class="clean" aria-label="What one slice is">
+        <thead><tr><th>Topic</th><th>One slice is…</th><th>Integral</th></tr></thead>
+        <tbody>
+          <tr><td>Area between curves</td><td>a thin rectangle</td><td>\(\int (\text{top}-\text{bottom})\,dx\)</td></tr>
+          <tr><td>Cross sections</td><td>a shape standing on that rectangle</td><td>\(\int A(x)\,dx\)</td></tr>
+          <tr><td>Disk</td><td>a solid coin</td><td>\(\pi\int R^2\,dx\)</td></tr>
+          <tr><td>Washer</td><td>a coin with a hole</td><td>\(\pi\int (R^2-r^2)\,dx\)</td></tr>
+          <tr><td>Motion, accumulation</td><td>rate × tiny time</td><td>\(\int \text{rate}\,dt\)</td></tr>
+        </tbody>
+      </table>
+
+      <div class="check" data-quiz="idea"></div>
+    </section>
+
+    <!-- ===================================================== 8.1 -->
+    <section class="lesson" id="avg">
+      <div class="lesson-head">
+        <span class="tag"><b>8.1</b> · Average value of a function</span>
+        <h2>The height of the matching rectangle</h2>
+      </div>
+      <p>The average of a list is the total divided by how many. For a function, the "total" is the integral, and "how many" is the width of the interval.</p>
+      <p>Picture it: the average value is the height of the rectangle on \([a,b]\) that has <em>exactly the same area</em> as the region under the curve. Some of the curve pokes above the rectangle, some dips below, and the pieces cancel.</p>
+
+      <div class="keybox">
+        <span class="label">Average value</span>
+        \[ f_{\text{avg}} = \frac{1}{b-a}\int_a^b f(x)\,dx \]
+        <p>Mean Value Theorem for integrals: if \(f\) is continuous, the curve actually hits that height somewhere. There is some \(c\) in \([a,b]\) with \(f(c)=f_{\text{avg}}\).</p>
+      </div>
+
+      <figure class="fig wide" data-viz="avg">
+        <div class="fig-stage short"><canvas></canvas></div>
+        <div class="readout strip"></div>
+        <div class="fig-controls">
+          <label class="ctl">b <input type="range" name="b" min="0.6" max="6" step="0.01" value="4.2"><output name="b"></output></label>
+          <div class="legend"><span><i style="background:#f2b33d"></i>area under f</span><span><i style="background:#5ec8bf"></i>same-area rectangle</span><span><i style="background:#ff7a59"></i>f(c) = f_avg</span></div>
+        </div>
+        <figcaption class="fig-cap">Move <b>b</b>. The teal rectangle always has the same area as the gold region. The orange points are every \(c\) where the curve equals its average, and there can be more than one.</figcaption>
+      </figure>
+
+      <div class="example">
+        <span class="label">Worked example · no calculator</span>
+        <p class="prompt">Find the average value of \(f(x)=3x^2-2x\) on \([1,3]\), and every \(c\) where \(f(c)\) equals it.</p>
+        <ol class="steps">
+          <li>Integrate: \(\displaystyle\int_1^3 (3x^2-2x)\,dx = \big[x^3-x^2\big]_1^3 = (27-9)-(1-1)=18.\)</li>
+          <li>Divide by the width \(b-a=2\): \(f_{\text{avg}} = 18/2 = 9\).</li>
+          <li>Set \(f(c)=9\): \(3c^2-2c-9=0\). It doesn't factor, so use the quadratic formula: \(c=\dfrac{2\pm\sqrt{4+108}}{6}=\dfrac{1\pm2\sqrt7}{3}\).</li>
+          <li>Keep only values in \([1,3]\): \(c=\dfrac{1+2\sqrt7}{3}\approx 2.097\). The other root is negative.</li>
+        </ol>
+      </div>
+
+      <h3>Average value vs. average rate of change</h3>
+      <p>These are the most-confused pair in the unit. Read which one the question asks for.</p>
+      <div class="table-wrap"><table class="clean">
+        <thead><tr><th></th><th>Average value of f</th><th>Average rate of change of f</th></tr></thead>
+        <tbody>
+          <tr><td>Formula</td><td>\(\frac{1}{b-a}\int_a^b f(x)\,dx\)</td><td>\(\frac{f(b)-f(a)}{b-a}\)</td></tr>
+          <tr><td>Picture</td><td>height of the same-area rectangle</td><td>slope of the secant line</td></tr>
+          <tr><td>Units</td><td>same as \(f\) (e.g. °C)</td><td>\(f\)-units per time (e.g. °C per hour)</td></tr>
+        </tbody>
+      </table></div>
+      <p>Trick question to watch for: the average value of \(f'\) on \([a,b]\) is \(\frac{1}{b-a}\int_a^b f'(x)\,dx = \frac{f(b)-f(a)}{b-a}\), which is the average rate of change of \(f\).</p>
+
+      <span class="traps-title">Traps</span>
+      <ul class="traps">
+        <li>Forgetting the \(\frac{1}{b-a}\). Without it you have the total, not the average.</li>
+        <li>In context, units matter: \(\frac{1}{90}\int_0^{90}R(t)\,dt\) with \(R\) in gallons per minute is an average <em>rate</em> in gallons per minute, not gallons.</li>
+        <li>For the \(c\) values, check every root is inside \([a,b]\).</li>
+      </ul>
+
+      <div class="check" data-quiz="avg"></div>
+    </section>
+
+    <!-- ===================================================== 8.2 -->
+    <section class="lesson" id="motion">
+      <div class="lesson-head">
+        <span class="tag"><b>8.2</b> · Position, velocity, acceleration with integrals</span>
+        <h2>Velocity adds up to position</h2>
+      </div>
+      <p>A particle moves along a line. Velocity \(v(t)\) is a rate: units of distance per unit of time. Integrating a rate over time gives the <em>change</em> in the thing. So integrating velocity gives the change in position, called the displacement.</p>
+      <p>Two different questions, two different integrals. <strong>Displacement</strong> lets left-moving parts cancel right-moving parts. <strong>Total distance</strong> doesn't: every bit of movement counts, so you integrate the speed \(|v(t)|\).</p>
+
+      <div class="keybox">
+        <span class="label">Motion with integrals</span>
+        \[ x(b) = x(a) + \int_a^b v(t)\,dt \qquad \text{distance} = \int_a^b |v(t)|\,dt \]
+        <p>Speeding up: \(v\) and \(a\) have the <em>same</em> sign. Slowing down: opposite signs. Changes direction: \(v\) changes sign (not just touches 0).</p>
+      </div>
+
+      <figure class="fig wide" data-viz="particle">
+        <div class="fig-stage short"><canvas class="v"></canvas></div>
+        <div style="background:#181c24"><canvas class="line"></canvas></div>
+        <div class="readout strip"></div>
+        <div class="fig-controls">
+          <button class="play" type="button">Play</button>
+          <label class="ctl">t <input type="range" name="t" min="0" max="5" step="0.01" value="0"><output name="t"></output></label>
+          <div class="legend"><span><i style="background:#5ec8bf"></i>v &gt; 0 adds</span><span><i style="background:#ff7a59"></i>v &lt; 0 subtracts</span></div>
+        </div>
+        <figcaption class="fig-cap">Here \(v(t)=t^2-5t+4\) and \(x(0)=0\). Green area pushes the particle right, red area pulls it back. Displacement is green minus red. Distance is green plus red. Watch the dot turn around at \(t=1\) and \(t=4\).</figcaption>
+      </figure>
+
+      <div class="example">
+        <span class="label">Worked example · no calculator</span>
+        <p class="prompt">\(v(t)=t^2-6t+8\) for \(0\le t\le5\), and \(x(0)=1\). Find \(x(5)\), the total distance, and when the particle speeds up.</p>
+        <ol class="steps">
+          <li>Antiderivative: \(F(t)=\frac{t^3}{3}-3t^2+8t\). So \(\int_0^5 v\,dt = F(5)-F(0) = \frac{125}{3}-75+40=\frac{20}{3}\), and \(x(5)=1+\frac{20}{3}=\frac{23}{3}\).</li>
+          <li>Where does it turn? \(v=(t-2)(t-4)=0\) at \(t=2,4\), and \(v\) changes sign at both.</li>
+          <li>Distance, piece by piece: \(|F(2)-F(0)|=\frac{20}{3}\), \(|F(4)-F(2)|=\frac{4}{3}\), \(|F(5)-F(4)|=\frac{4}{3}\). Total \(=\frac{28}{3}\).</li>
+          <li>\(a(t)=2t-6\). On \((2,3)\): \(v<0,\ a<0\), so it's speeding up. On \((4,5)\): \(v>0,\ a>0\), also speeding up. Everywhere else in \((0,5)\) the signs differ.</li>
+        </ol>
+      </div>
+
+      <h3>Farthest left or right</h3>
+      <p>This is a candidates test on position. Check \(x\) at the endpoints and at every time \(v\) changes sign. The smallest \(x\) is farthest left. Build each value from \(x(a)+\int v\,dt\).</p>
+
+      <span class="traps-title">Traps</span>
+      <ul class="traps">
+        <li>"Total distance" with no absolute value. On a calculator, type \(\int |v(t)|\,dt\) directly.</li>
+        <li>Speed is \(|v|\). "Speed is increasing" is <em>not</em> the same as "\(a>0\)".</li>
+        <li>Position needs the starting value: \(x(b)=x(a)+\int_a^b v\,dt\). Don't drop \(x(a)\).</li>
+        <li>From a table, a trapezoidal sum approximates \(\int v\,dt\). It cannot give you total distance if \(v\) changes sign between table entries.</li>
+      </ul>
+
+      <div class="check" data-quiz="motion"></div>
+    </section>
+
+    <!-- ===================================================== 8.3 -->
+    <section class="lesson" id="accum">
+      <div class="lesson-head">
+        <span class="tag"><b>8.3</b> · Accumulation in applied contexts</span>
+        <h2>Rate in minus rate out</h2>
+      </div>
+      <p>Water fills a tank and leaks out. Cars enter and leave a lot. The amount at any time is: what you started with, plus everything that came in, minus everything that went out.</p>
+
+      <div class="keybox">
+        <span class="label">The amount equation</span>
+        \[ A(t) = A(0) + \int_0^t \text{in}(s)\,ds - \int_0^t \text{out}(s)\,ds \]
+        <p>Derivative: \(A'(t)=\text{in}(t)-\text{out}(t)\). The amount is rising when in is bigger than out, and falling when out is bigger.</p>
+      </div>
+
+      <figure class="fig wide" data-viz="tank">
+        <div class="fig-stage short"><canvas class="r"></canvas></div>
+        <div style="height:220px;position:relative"><canvas class="a"></canvas></div>
+        <div class="readout strip"></div>
+        <div class="fig-controls">
+          <button class="play" type="button">Play</button>
+          <label class="ctl">t <input type="range" name="t" min="0" max="12" step="0.01" value="0"><output name="t"></output></label>
+          <div class="legend"><span><i style="background:#f2b33d"></i>rate in</span><span><i style="background:#8fa6ff"></i>rate out</span><span><i style="background:#5ec8bf"></i>amount</span></div>
+        </div>
+        <figcaption class="fig-cap">Top: the two rates. Bottom: the amount. The amount peaks exactly where the curves cross with in going from above out to below it. That's where \(A'\) changes from + to −.</figcaption>
+      </figure>
+
+      <div class="example">
+        <span class="label">Worked example · no calculator</span>
+        <p class="prompt">A tank holds 20 L at \(t=0\). Water flows in at \(12-t\) L/min and leaks out at \(t+2\) L/min, for \(0\le t\le 8\). When is the amount greatest, and what is it?</p>
+        <ol class="steps">
+          <li>\(A'(t)=(12-t)-(t+2)=10-2t\), which is 0 at \(t=5\).</li>
+          <li>\(A(t)=20+\int_0^t(10-2s)\,ds = 20+10t-t^2\).</li>
+          <li>Candidates test: \(A(0)=20,\ A(5)=45,\ A(8)=36\).</li>
+          <li>Greatest amount is <strong>45 L at \(t=5\)</strong>, because \(A'\) goes from positive to negative there and it beats both endpoints.</li>
+        </ol>
+      </div>
+
+      <h3>Reading integrals in context</h3>
+      <p>The AP exam loves "explain the meaning, with units." Use this template: <em>"[integral] is the total [thing] that [came in / changed] from \(t=a\) to \(t=b\) [units]."</em></p>
+      <div class="table-wrap"><table class="clean">
+        <thead><tr><th>Expression</th><th>Means</th><th>Units (rate in lb/hr)</th></tr></thead>
+        <tbody>
+          <tr><td>\(\int_a^b r(t)\,dt\)</td><td>total amount added from \(a\) to \(b\)</td><td>lb</td></tr>
+          <tr><td>\(\frac{1}{b-a}\int_a^b r(t)\,dt\)</td><td>average rate from \(a\) to \(b\)</td><td>lb/hr</td></tr>
+          <tr><td>\(\int_a^b r'(t)\,dt\)</td><td>change in the <em>rate</em> from \(a\) to \(b\)</td><td>lb/hr</td></tr>
+          <tr><td>\(r'(t)\)</td><td>how fast the rate is changing</td><td>lb/hr²</td></tr>
+        </tbody>
+      </table></div>
+
+      <span class="traps-title">Traps</span>
+      <ul class="traps">
+        <li>When a rate only starts later (e.g. "after 3 hours, workers add…"), its integral starts at 3, not 0.</li>
+        <li>Is the amount increasing at \(t=k\)? Compare in(\(k\)) with out(\(k\)). That's it, no integral needed.</li>
+        <li>For max/min amount, always include both endpoints in the candidates test.</li>
+      </ul>
+
+      <div class="check" data-quiz="accum"></div>
+    </section>
+
+    <!-- ===================================================== 8.4 -->
+    <section class="lesson" id="area-dx">
+      <div class="lesson-head">
+        <span class="tag"><b>8.4 – 8.6</b> · Area between curves with respect to x</span>
+        <h2>Top minus bottom</h2>
+      </div>
+      <p>Draw one thin vertical rectangle in the region. Its height is (top curve) − (bottom curve), its width is \(dx\). Add them from the left edge to the right edge. The edges are usually where the curves meet, so you set them equal and solve.</p>
+
+      <div class="keybox">
+        <span class="label">Area with vertical slices</span>
+        \[ \text{Area}=\int_a^b \big[\,\text{top}(x)-\text{bottom}(x)\,\big]\,dx \]
+        <p>Area is always positive. A negative or zero answer means top and bottom got swapped somewhere.</p>
+      </div>
+
+      <div class="example">
+        <span class="label">Worked example · no calculator</span>
+        <p class="prompt">Find the area between \(y=x^2-2x\) and \(y=x+4\).</p>
+        <ol class="steps">
+          <li>Intersections: \(x^2-2x=x+4 \Rightarrow x^2-3x-4=0 \Rightarrow (x-4)(x+1)=0\), so \(x=-1,\ 4\).</li>
+          <li>Which is on top? Test \(x=0\): the line gives 4, the parabola gives 0. Line on top.</li>
+          <li>\(\displaystyle\int_{-1}^{4}\big[(x+4)-(x^2-2x)\big]dx=\int_{-1}^{4}(-x^2+3x+4)\,dx\). Keep the parentheses when you subtract.</li>
+          <li>\(\big[-\tfrac{x^3}{3}+\tfrac{3x^2}{2}+4x\big]_{-1}^{4}=\tfrac{56}{3}-\left(-\tfrac{13}{6}\right)=\tfrac{125}{6}.\)</li>
+        </ol>
+      </div>
+
+      <h3>When the curves cross more than twice (8.6)</h3>
+      <p>If the curves swap places, top and bottom swap too. Split the integral at every crossing and flip the subtraction on each piece. On a calculator you can type \(\int_a^b |f(x)-g(x)|\,dx\) in one go. Without the absolute value, the pieces cancel and you get the wrong (smaller) answer.</p>
+
+      <span class="traps-title">Traps</span>
+      <ul class="traps">
+        <li>Write \((\text{top})-(\text{bottom})\) with parentheses: \((4-x^2)-(x-2)\), not \(4-x^2-x-2\).</li>
+        <li>If the intersection equation doesn't factor, use the quadratic formula (no calculator) or the calculator's intersect (calculator section). Store the decimals, don't retype rounded values.</li>
+        <li>If the bottom boundary changes partway (e.g. it's the x-axis, then a line), you need two integrals with dx. That's often the signal to switch to dy.</li>
+      </ul>
+
+      <div class="check" data-quiz="areadx"></div>
+    </section>
+
+    <!-- ===================================================== 8.5 -->
+    <section class="lesson" id="area-dy">
+      <div class="lesson-head">
+        <span class="tag"><b>8.5</b> · Area between curves with respect to y</span>
+        <h2>Right minus left</h2>
+      </div>
+      <p>Turn the rectangle sideways. Now its length is (right curve) − (left curve), its thickness is \(dy\), and the limits are \(y\)-values. Everything must be written in terms of \(y\): solve each curve for \(x\).</p>
+
+      <div class="keybox">
+        <span class="label">Area with horizontal slices</span>
+        \[ \text{Area}=\int_c^d \big[\,\text{right}(y)-\text{left}(y)\,\big]\,dy \]
+        <p>Use dy when the curves are given as \(x=\dots\), or when vertical slices would need two integrals.</p>
+      </div>
+
+      <figure class="fig wide" data-viz="areaslices">
+        <div class="fig-stage"><canvas></canvas></div>
+        <div class="readout strip"></div>
+        <div class="fig-controls">
+          <div class="seg" data-seg="mode"><button class="on" data-v="dx" type="button">Vertical · dx</button><button data-v="dy" type="button">Horizontal · dy</button></div>
+          <label class="ctl">slices <input type="range" name="n" min="4" max="30" value="10"><output name="n"></output></label>
+        </div>
+        <figcaption class="fig-cap">The same region, between \(x=y^2-2\) and \(y=x\). With <b>dx</b> the bottom boundary changes at \(x=-1\) (the orange slices), so you need two integrals. With <b>dy</b> it's one clean integral. Both give \(9/2\).</figcaption>
+      </figure>
+
+      <div class="example">
+        <span class="label">Worked example · no calculator</span>
+        <p class="prompt">The region in the figure: between \(x=y^2-2\) and \(y=x\).</p>
+        <ol class="steps">
+          <li>Write both as \(x=\dots\): \(x=y^2-2\) and \(x=y\).</li>
+          <li>Intersections in \(y\): \(y^2-2=y \Rightarrow (y-2)(y+1)=0\), so \(y=-1,\ 2\).</li>
+          <li>Right curve? At \(y=0\): \(x=y\) gives 0, the parabola gives −2. So \(x=y\) is on the right.</li>
+          <li>\(\displaystyle\int_{-1}^{2}\big[y-(y^2-2)\big]dy=\Big[\tfrac{y^2}{2}-\tfrac{y^3}{3}+2y\Big]_{-1}^{2}=\tfrac{10}{3}+\tfrac{7}{6}=\tfrac{9}{2}.\)</li>
+        </ol>
+      </div>
+
+      <span class="traps-title">Traps</span>
+      <ul class="traps">
+        <li>Limits in \(y\), not \(x\). A common MCQ distractor uses the \(x\)-limits with a \(dy\) integrand.</li>
+        <li>"Right − left," not "top − bottom." For a curve like \(y=\ln x\), rewrite it as \(x=e^y\).</li>
+      </ul>
+
+      <div class="check" data-quiz="aready"></div>
+    </section>
+
+    <!-- ===================================================== 8.7 -->
+    <section class="lesson" id="cross">
+      <div class="lesson-head">
+        <span class="tag"><b>8.7 – 8.8</b> · Volumes with known cross sections</span>
+        <h2>A shape standing on every slice</h2>
+      </div>
+      <p>Now the flat region is the <em>floor</em>. On every thin rectangle, a shape stands straight up: a square, a semicircle, a triangle. The rectangle's length, call it \(s\), is one side of the shape (or the diameter, for a semicircle). Find the area of one shape in terms of \(s\), then integrate.</p>
+
+      <div class="keybox">
+        <span class="label">Cross-section volume</span>
+        \[ V=\int_a^b A\big(s(x)\big)\,dx, \qquad s(x)=\text{top}-\text{bottom} \]
+        <p>No \(\pi\) unless the shape is round. Perpendicular to the \(y\)-axis means \(s(y)=\text{right}-\text{left}\) and \(dy\).</p>
+      </div>
+
+      <div class="table-wrap"><table class="clean">
+        <thead><tr><th>Shape on side \(s\)</th><th>Area</th><th>Why</th></tr></thead>
+        <tbody>
+          <tr><td>Square</td><td>\(s^2\)</td><td>side × side</td></tr>
+          <tr><td>Semicircle, diameter \(s\)</td><td>\(\frac{\pi}{8}s^2\)</td><td>radius is \(\frac s2\): \(\frac12\pi\left(\frac s2\right)^2\)</td></tr>
+          <tr><td>Equilateral triangle</td><td>\(\frac{\sqrt3}{4}s^2\)</td><td>height \(\frac{\sqrt3}{2}s\) from a 30-60-90 triangle</td></tr>
+          <tr><td>Isosceles right △, leg on base</td><td>\(\frac12 s^2\)</td><td>legs are \(s\) and \(s\)</td></tr>
+          <tr><td>Isosceles right △, hypotenuse on base</td><td>\(\frac14 s^2\)</td><td>height is \(\frac s2\)</td></tr>
+          <tr><td>Rectangle of height \(h\)</td><td>\(s\cdot h\)</td><td>\(h\) may itself depend on \(s\)</td></tr>
+        </tbody>
+      </table></div>
+
+      <figure class="fig wide" data-viz="cross">
+        <div class="fig-stage"><div class="readout"></div><span class="hint">drag to turn</span></div>
+        <div class="fig-controls">
+          <div class="seg" data-seg="shape">
+            <button class="on" data-v="square" type="button">Square</button><button data-v="semi" type="button">Semicircle</button><button data-v="equi" type="button">Equilateral</button><button data-v="right" type="button">Right isosceles</button>
+          </div>
+          <label class="ctl">slices <input type="range" name="n" min="3" max="60" value="12"><output name="n">12</output></label>
+        </div>
+        <figcaption class="fig-cap">Base: the region under \(y=2-\frac{x^2}{2}\) on \([0,2]\), lying flat on the floor. Each slab stands on one thin rectangle. Push slices to the max and the slabs become the smooth solid.</figcaption>
+      </figure>
+
+      <div class="example">
+        <span class="label">Worked example · no calculator</span>
+        <p class="prompt">The base of a solid is the region between \(y=4-x^2\) and the \(x\)-axis. Cross sections perpendicular to the \(x\)-axis are semicircles. Find the volume.</p>
+        <ol class="steps">
+          <li>Rectangle length: \(s=(4-x^2)-0=4-x^2\), for \(-2\le x\le2\).</li>
+          <li>Semicircle with diameter \(s\): \(A=\frac{\pi}{8}s^2=\frac{\pi}{8}(4-x^2)^2\). Diameter, so the radius is \(s/2\).</li>
+          <li>\(V=\frac{\pi}{8}\displaystyle\int_{-2}^{2}(16-8x^2+x^4)\,dx=\frac{\pi}{8}\cdot\frac{512}{15}=\frac{64\pi}{15}\).</li>
+        </ol>
+      </div>
+
+      <span class="traps-title">Traps</span>
+      <ul class="traps">
+        <li>Semicircle: \(s\) is the <strong>diameter</strong>. Using \(s^2\) (square) or \(\frac{\pi}{2}s^2\) (radius \(= s\)) are the two classic wrong answers.</li>
+        <li>Square the whole length: \(\big[f(x)-g(x)\big]^2\), not \(f(x)^2-g(x)^2\).</li>
+        <li>If the region's top curve changes partway, split into two integrals (or use dy).</li>
+      </ul>
+
+      <div class="check" data-quiz="cross"></div>
+    </section>
+
+    <!-- ===================================================== 8.9 -->
+    <section class="lesson" id="disk">
+      <div class="lesson-head">
+        <span class="tag"><b>8.9 – 8.10</b> · Disk method</span>
+        <h2>Spin it: every slice is a coin</h2>
+      </div>
+      <p>Spin the region around a line (the axis). If the region touches the axis all the way along, each thin rectangle sweeps out a solid coin, a disk. Its radius \(R\) is the distance from the axis to the curve, and its area is \(\pi R^2\).</p>
+
+      <div class="keybox">
+        <span class="label">Disk method</span>
+        \[ V=\pi\int_a^b \big[R(x)\big]^2\,dx \]
+        <p>\(R\) = distance from the axis to the far edge. Around \(y=k\): \(R=|f(x)-k|\). Around a vertical line, use horizontal slices and \(dy\).</p>
+      </div>
+
+      <figure class="fig wide" data-viz="revolve" data-preset="disk">
+        <div class="fig-stage"><div class="readout"></div><span class="hint">drag to turn</span></div>
+        <div class="fig-controls">
+          <button class="play" type="button">Spin it</button>
+          <label class="ctl">angle <input type="range" name="angle" min="0" max="360" value="240"><output name="angle"></output></label>
+          <label class="ctl">slice at <input type="range" name="pos" min="0.05" max="1.95" step="0.01" value="1.2"><output name="pos"></output></label>
+          <div class="seg" data-seg="slice"><button class="on" data-v="on" type="button">Show slice</button><button data-v="off" type="button">Solid only</button></div>
+        </div>
+        <figcaption class="fig-cap">The gold region under \(y=\frac{x^2}{4}+\frac12\) spins around the \(x\)-axis. The orange coin is one slice: radius \(R(x)\), thickness \(dx\). Drag the angle to sweep it in.</figcaption>
+      </figure>
+
+      <div class="example">
+        <span class="label">Worked example 1 · a cone you can check</span>
+        <p class="prompt">Spin the region under \(y=x\) for \(0\le x\le3\) around the \(x\)-axis.</p>
+        <ol class="steps">
+          <li>\(R(x)=x-0=x\).</li>
+          <li>\(V=\pi\displaystyle\int_0^3 x^2\,dx=\pi\cdot\frac{27}{3}=9\pi\).</li>
+          <li>Sanity check: it's a cone with radius 3 and height 3. \(\frac13\pi r^2h=\frac13\pi(9)(3)=9\pi\). ✓</li>
+        </ol>
+      </div>
+
+      <div class="example">
+        <span class="label">Worked example 2 · a different axis</span>
+        <p class="prompt">The region between \(y=x^2\) and \(y=1\) spins around the line \(y=1\).</p>
+        <ol class="steps">
+          <li>The region touches \(y=1\) all along its top, so it's a disk. Bounds: \(x^2=1\Rightarrow x=\pm1\).</li>
+          <li>Radius = axis − curve: \(R(x)=1-x^2\).</li>
+          <li>\(V=\pi\displaystyle\int_{-1}^{1}(1-x^2)^2dx=\pi\int_{-1}^{1}(1-2x^2+x^4)\,dx=\pi\Big(2-\tfrac43+\tfrac25\Big)=\tfrac{16\pi}{15}\).</li>
+        </ol>
+      </div>
+
+      <span class="traps-title">Traps</span>
+      <ul class="traps">
+        <li>If there is a gap between the region and the axis, it's a washer, not a disk.</li>
+        <li>Square the radius: \(\pi R^2\), not \(\pi R\). And don't forget the \(\pi\).</li>
+      </ul>
+
+      <div class="check" data-quiz="disk"></div>
+    </section>
+
+    <!-- ===================================================== 8.11 -->
+    <section class="lesson" id="washer">
+      <div class="lesson-head">
+        <span class="tag"><b>8.11 – 8.12</b> · Washer method</span>
+        <h2>A coin with a hole</h2>
+      </div>
+      <p>If the region doesn't touch the axis, each slice sweeps out a washer: a big disk with a smaller disk cut out. Big radius \(R\) reaches the <em>far</em> curve, small radius \(r\) reaches the <em>near</em> curve. Both are measured from the axis, not from the \(x\)-axis.</p>
+
+      <div class="keybox">
+        <span class="label">Washer method</span>
+        \[ V=\pi\int_a^b\Big(\big[R(x)\big]^2-\big[r(x)\big]^2\Big)\,dx \]
+        <p>A disk is just a washer with \(r=0\). Square each radius separately: \(R^2-r^2\neq(R-r)^2\).</p>
+      </div>
+
+      <h3>Radii for any axis</h3>
+      <div class="table-wrap"><table class="clean">
+        <thead><tr><th>Axis (top curve \(f\), bottom \(g\))</th><th>\(R\)</th><th>\(r\)</th></tr></thead>
+        <tbody>
+          <tr><td>\(x\)-axis</td><td>\(f\)</td><td>\(g\)</td></tr>
+          <tr><td>\(y=-k\) (below the region)</td><td>\(f+k\)</td><td>\(g+k\)</td></tr>
+          <tr><td>\(y=k\) (above the region)</td><td>\(k-g\)</td><td>\(k-f\)</td></tr>
+          <tr><td>vertical line \(x=k\)</td><td colspan="2">use horizontal slices: rewrite curves as \(x=\dots\), \(y\)-limits, \(dy\)</td></tr>
+        </tbody>
+      </table></div>
+      <p>Above the region, the curves swap roles: the <em>bottom</em> curve is now farther away, so it gives \(R\).</p>
+
+      <figure class="fig wide" data-viz="revolve" data-preset="washer">
+        <div class="fig-stage"><div class="readout"></div><span class="hint">drag to turn</span></div>
+        <div class="fig-controls">
+          <div class="seg" data-seg="preset">
+            <button class="on" data-v="washer" type="button">y = 0</button><button data-v="below" type="button">y = −1</button><button data-v="above" type="button">y = 2.5</button><button data-v="yaxis" type="button">y-axis (dy)</button><button data-v="xeq3" type="button">x = 3 (dy)</button>
+          </div>
+          <button class="play" type="button">Spin it</button>
+          <label class="ctl">angle <input type="range" name="angle" min="0" max="360" value="240"><output name="angle"></output></label>
+          <label class="ctl">slice at <input type="range" name="pos" min="0.05" max="1.95" step="0.01" value="1.2"><output name="pos"></output></label>
+          <div class="seg" data-seg="slice"><button class="on" data-v="on" type="button">Show slice</button><button data-v="off" type="button">Solid only</button></div>
+        </div>
+        <figcaption class="fig-cap">Pick an axis. The white line is <b>R</b> (to the far curve), the blue label is <b>r</b> (to the near curve). Around \(y=2.5\) notice that \(R\) reaches the flat line \(y=\frac12\), because it's now the far side.</figcaption>
+      </figure>
+
+      <div class="example">
+        <span class="label">Worked example · one region, three axes</span>
+        <p class="prompt">Region between \(y=x\) and \(y=x^2\) for \(0\le x\le1\) (the line is on top).</p>
+        <ol class="steps">
+          <li><strong>Around the \(x\)-axis:</strong> \(R=x,\ r=x^2\). \(V=\pi\int_0^1(x^2-x^4)\,dx=\pi\left(\frac13-\frac15\right)=\frac{2\pi}{15}\).</li>
+          <li><strong>Around \(y=2\) (above):</strong> \(R=2-x^2\) (far curve is the parabola), \(r=2-x\). \(V=\pi\int_0^1\big[(2-x^2)^2-(2-x)^2\big]dx=\pi\int_0^1(x^4-5x^2+4x)\,dx=\frac{8\pi}{15}\).</li>
+          <li><strong>Around the \(y\)-axis:</strong> rewrite as \(x=\sqrt y\) (far) and \(x=y\) (near), \(0\le y\le1\). \(V=\pi\int_0^1(y-y^2)\,dy=\frac{\pi}{6}\).</li>
+        </ol>
+      </div>
+
+      <span class="traps-title">Traps</span>
+      <ul class="traps">
+        <li>\(\pi\int (R-r)^2\) is the most common wrong MCQ choice. It is always wrong.</li>
+        <li>Around \(y=-1\), add 1 to <em>both</em> curves: \(R=f+1\) and \(r=g+1\). Students often fix only one.</li>
+        <li>Around a vertical line, every piece is in \(y\): radii, limits and \(dy\).</li>
+      </ul>
+
+      <div class="check" data-quiz="washer"></div>
+    </section>
+
+    <!-- ===================================================== 8.13 -->
+    <section class="lesson" id="arc">
+      <div class="lesson-head">
+        <span class="tag"><b>8.13</b> · Arc length (BC only)</span>
+        <h2>Lots of tiny hypotenuses</h2>
+      </div>
+      <p>To measure a curved path, chop it into tiny straight segments. Each segment is the hypotenuse of a tiny right triangle with legs \(\Delta x\) and \(\Delta y\), so its length is \(\sqrt{\Delta x^2+\Delta y^2}=\sqrt{1+(\Delta y/\Delta x)^2}\,\Delta x\). As the pieces shrink, \(\Delta y/\Delta x\) becomes \(f'(x)\).</p>
+
+      <div class="keybox">
+        <span class="label">Arc length</span>
+        \[ L=\int_a^b\sqrt{1+\big[f'(x)\big]^2}\,dx \qquad L=\int_c^d\sqrt{1+\big[g'(y)\big]^2}\,dy \]
+        <p>For a curve given by \(x(t),y(t)\) (Unit 9), it's \(\int\sqrt{x'(t)^2+y'(t)^2}\,dt\): the same idea, and also the distance a particle travels in the plane.</p>
+      </div>
+
+      <figure class="fig wide" data-viz="arc">
+        <div class="fig-stage short"><canvas></canvas></div>
+        <div class="readout strip"></div>
+        <div class="fig-controls">
+          <label class="ctl">segments <input type="range" name="n" min="1" max="40" value="3"><output name="n"></output></label>
+          <div class="legend"><span><i style="background:#8fa6ff"></i>Δx</span><span><i style="background:#5ec8bf"></i>Δy</span><span><i style="background:#f2b33d"></i>segments</span></div>
+        </div>
+        <figcaption class="fig-cap">Each gold segment is a hypotenuse. More segments → the total closes in on \(\int_0^2\sqrt{1+x^2}\,dx\).</figcaption>
+      </figure>
+
+      <div class="example">
+        <span class="label">Worked example · no calculator</span>
+        <p class="prompt">Find the length of \(y=\frac13(x^2+2)^{3/2}\) from \(x=0\) to \(x=3\).</p>
+        <ol class="steps">
+          <li>\(y'=\frac13\cdot\frac32(x^2+2)^{1/2}\cdot 2x = x\sqrt{x^2+2}\).</li>
+          <li>\(1+(y')^2=1+x^2(x^2+2)=x^4+2x^2+1=(x^2+1)^2\). It's a perfect square, which is how no-calculator arc length problems are built.</li>
+          <li>\(L=\int_0^3(x^2+1)\,dx=9+3=12\).</li>
+        </ol>
+      </div>
+
+      <span class="traps-title">Traps</span>
+      <ul class="traps">
+        <li>It's \(1+(f')^2\) under the root, not \(1+f'\) or \(1+f^2\).</li>
+        <li>Most arc length questions are calculator questions: set it up correctly and let the calculator integrate.</li>
+      </ul>
+
+      <div class="check" data-quiz="arc"></div>
+    </section>
+
+    <!-- ===================================================== mistakes -->
+    <section class="lesson" id="mistakes">
+      <div class="lesson-head">
+        <span class="tag"><b>!!</b> · one page to re-read before the test</span>
+        <h2>Mistakes that cost points</h2>
+      </div>
+      <div class="table-wrap"><table class="clean">
+        <thead><tr><th>Mistake</th><th>Fix</th></tr></thead>
+        <tbody>
+          <tr><td>Semicircle area as \(s^2\) or \(\frac\pi2 s^2\)</td><td>\(s\) is the diameter: \(\frac\pi8 s^2\)</td></tr>
+          <tr><td>\(\pi\int(R-r)^2\)</td><td>\(\pi\int(R^2-r^2)\)</td></tr>
+          <tr><td>Dropping parentheses in top − bottom</td><td>\((4-x^2)-(x-2)\)</td></tr>
+          <tr><td>Bounds equation won't factor, so you give up</td><td>Quadratic formula, or calculator intersect and store the value</td></tr>
+          <tr><td>Radius from the \(x\)-axis when spinning around \(y=k\)</td><td>Distance to the axis: \(|f-k|\)</td></tr>
+          <tr><td>\(x\)-limits on a \(dy\) integral</td><td>Solve for \(y\)-values of the corners</td></tr>
+          <tr><td>Total distance as \(\int v\,dt\)</td><td>\(\int|v|\,dt\)</td></tr>
+          <tr><td>Forgetting the starting amount</td><td>\(A(t)=A(0)+\int\text{(in - out)}\)</td></tr>
+          <tr><td>Average value without \(\frac1{b-a}\)</td><td>Divide by the width</td></tr>
+          <tr><td>Rounding mid-problem on the calculator section</td><td>Store values; round only the final answer to 3 decimals</td></tr>
+        </tbody>
+      </table></div>
+    </section>
+
+    <!-- ===================================================== final -->
+    <section class="lesson" id="final">
+      <div class="lesson-head">
+        <span class="tag"><b>✓</b> · no hints, mixed topics</span>
+        <h2>Final self-test</h2>
+      </div>
+      <p>Answering right after reading a lesson doesn't prove you know it. These eight mix every lesson together, with no reminders. Try each on paper before you click.</p>
+      <div class="check" data-quiz="final"></div>
+      <div class="next-lesson"><a class="btn" href="practice.html">Go to the hard question bank <span class="arrow">→</span></a></div>
+    </section>
+  </main>
+</div>
+
+<footer class="foot"><span>Unit 8 · Applications of Integration</span><span>Made-up examples for teaching, so your worksheets stay fresh for practice.</span></footer>
+
+<script src="assets/vendor/katex/katex.min.js"></script>
+<script src="assets/vendor/katex/auto-render.min.js"></script>
+<script type="module" src="assets/js/learn.js"></script>
+</body>
+</html>
