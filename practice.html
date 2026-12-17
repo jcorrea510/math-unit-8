@@ -4,52 +4,72 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Practice · Unit 8 Applications of Integration</title>
-<meta name="description" content="A bank of hard AP Calculus BC Unit 8 questions with full worked solutions.">
+<meta name="description" content="62 hard AP Calculus BC Unit 8 practice questions, calculator and no-calculator, each with a full worked solution.">
+<meta name="theme-color" content="#ffffff">
 <link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
+<link rel="preload" href="assets/vendor/fonts/inter-latin-wght-normal.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="stylesheet" href="assets/vendor/katex/katex.min.css">
 <link rel="stylesheet" href="assets/css/style.css">
 </head>
 <body>
-<header class="topbar">
-  <a class="brand" href="./"><b>Unit 8</b><span>Calc BC · Integration</span></a>
-  <nav class="topnav"><a href="./">Home</a><a href="learn.html">Learn</a><a href="practice.html" aria-current="page">Practice</a></nav>
+<a class="skip" href="#main">Skip to content</a>
+<header class="site-header">
+  <div class="inner">
+    <a class="brand" href="./" aria-label="Unit 8 home"><span class="brand-mark"><svg viewBox="0 0 16 16" fill="none" aria-hidden="true"><path d="M2 13.5h12" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" opacity=".55"/><path d="M2.5 11.5C5 11.5 5.5 3 9 3c2.2 0 3 1.6 4.5 1.6" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/><path d="M6 13.5V8.6M8.5 13.5V4.4M11 13.5V4.2" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" opacity=".55"/></svg></span><span class="brand-name">Unit 8</span><span class="brand-sep"></span><span class="brand-sub">Applications of Integration</span></a>
+    <nav class="site-nav" aria-label="Main"><a href="learn.html">Learn</a><a href="practice.html" aria-current="page">Practice</a></nav>
+  </div>
 </header>
 
-<main class="practice">
-  <header class="practice-head">
-    <span class="kicker">Question bank · hard only</span>
-    <h1>Practice like it's the exam</h1>
-    <p class="lede">Questions at the level the AP (Advanced Placement) exam actually tests, each with a full solution and the reason behind every wrong choice. Work on paper first. Your progress stays saved in this browser.</p>
-  </header>
-
-  <div class="statline">
-    <div class="stat"><b id="s-done">0</b><span>answered</span></div>
-    <div class="stat"><b id="s-right">0</b><span>right</span></div>
-    <div class="stat"><b id="s-acc">–</b><span>accuracy</span></div>
-    <div class="stat"><b id="s-total">0</b><span>in bank</span></div>
-  </div>
-
-  <div class="filters">
-    <div class="filter-row" id="f-topic"><span class="lab">Topic</span></div>
-    <div class="filter-row" id="f-calc"><span class="lab">Calculator</span>
-      <button class="chip on" data-v="all" type="button">Either</button><button class="chip" data-v="no" type="button">No calculator</button><button class="chip" data-v="yes" type="button">Calculator</button>
+<div class="practice">
+  <aside class="filters" aria-label="Filters and progress">
+    <button class="filters-toggle" type="button" aria-expanded="false" aria-controls="filters-body"><span>Filters</span><span class="sum" id="f-sum"></span><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 6l4 4 4-4"/></svg></button>
+    <div class="filters-body" id="filters-body">
+      <section class="f-section wide">
+        <div class="f-title">Progress</div>
+        <div class="progress-num"><b id="s-done">0</b><span>of <span id="s-total">62</span> answered</span></div>
+        <div class="bar" id="s-bar"><i class="ok"></i><i class="bad"></i></div>
+        <div class="progress-legend"><span><i style="background:var(--success)"></i><span id="s-right">0</span> correct</span><span><i style="background:var(--danger)"></i><span id="s-wrong">0</span> incorrect</span></div>
+      </section>
+      <section class="f-section wide">
+        <div class="f-title" id="t-topic">Topic</div>
+        <ul class="topic-list" id="f-topic" aria-labelledby="t-topic"></ul>
+      </section>
+      <section class="f-section">
+        <div class="f-title" id="t-calc">Calculator</div>
+        <div class="seg block" id="f-calc" role="group" aria-labelledby="t-calc"><button type="button" data-v="all" class="on" aria-pressed="true">Any</button><button type="button" data-v="no" aria-pressed="false">Not allowed</button><button type="button" data-v="yes" aria-pressed="false">Allowed</button></div>
+      </section>
+      <section class="f-section">
+        <div class="f-title" id="t-show">Status</div>
+        <div class="seg block" id="f-show" role="group" aria-labelledby="t-show"><button type="button" data-v="all" class="on" aria-pressed="true">All</button><button type="button" data-v="new" aria-pressed="false">Unanswered</button><button type="button" data-v="missed" aria-pressed="false">Incorrect</button></div>
+      </section>
+      <section class="f-section wide">
+        <button class="link-btn danger" id="reset" type="button">Reset progress</button>
+      </section>
     </div>
-    <div class="filter-row" id="f-show"><span class="lab">Show</span>
-      <button class="chip on" data-v="all" type="button">All</button><button class="chip" data-v="new" type="button">Not tried</button><button class="chip" data-v="missed" type="button">Missed</button>
+  </aside>
+
+  <main class="p-main" id="main">
+    <div class="p-inner">
+      <div class="p-head">
+        <div>
+          <h1>Practice questions</h1>
+          <p>Hard, exam-level questions with a full solution for each. Work on paper first. Progress is saved in this browser.</p>
+        </div>
+      </div>
+      <article class="qpanel" id="card"></article>
+      <section class="navigator" aria-labelledby="nav-title">
+        <div class="navigator-head">
+          <h2 id="nav-title">Questions in this set</h2>
+          <div class="legend"><span><i style="background:var(--success-soft);box-shadow:inset 0 0 0 1px var(--success-line)"></i>Correct</span><span><i style="background:var(--danger-soft);box-shadow:inset 0 0 0 1px var(--danger-line)"></i>Incorrect</span><span><i style="background:#fff;box-shadow:inset 0 0 0 1px var(--border-strong)"></i>Unanswered</span></div>
+        </div>
+        <div class="qgrid" id="dots"></div>
+      </section>
     </div>
-  </div>
+  </main>
+</div>
 
-  <article class="qcard" id="card" aria-live="polite"></article>
-
-  <div class="dots" id="dots" aria-label="Jump to a question"></div>
-  <p class="dots-legend">Each square is a question in the current filter. Green right, red missed.</p>
-  <p style="margin-top:2.4rem"><button class="btn ghost small" id="reset" type="button">Reset my progress</button></p>
-</main>
-
-<footer class="foot"><span>Unit 8 · Applications of Integration</span><span>Calculator answers are rounded to three decimals, as the AP exam expects.</span></footer>
-
-<script src="assets/vendor/katex/katex.min.js"></script>
-<script src="assets/vendor/katex/auto-render.min.js"></script>
+<script defer src="assets/vendor/katex/katex.min.js"></script>
+<script defer src="assets/vendor/katex/auto-render.min.js"></script>
 <script type="module" src="assets/js/practice.js"></script>
 </body>
 </html>

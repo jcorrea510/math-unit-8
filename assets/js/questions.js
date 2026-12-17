@@ -4,15 +4,15 @@ const R = String.raw;
 
 export const TOPICS = {
   avg: 'Average value',
-  motion: 'Motion',
+  motion: 'Motion along a line',
   accum: 'Accumulation',
-  areadx: 'Area · dx',
-  aready: 'Area · dy',
+  areadx: 'Area with dx',
+  aready: 'Area with dy',
   cross: 'Cross sections',
-  disk: 'Disks',
-  washer: 'Washers',
+  disk: 'Disk method',
+  washer: 'Washer method',
   arc: 'Arc length',
-  frq: 'Full FRQs',
+  frq: 'Free response',
 };
 
 /* ---------- shared figures ---------- */
@@ -73,7 +73,7 @@ export const QUESTIONS = [
     choices: [R`\(t=5,\ x=-\tfrac{13}{3}\)`, R`\(t=3,\ x=1\)`, R`\(t=6,\ x=-2\)`, R`\(t=5,\ x=-\tfrac{25}{3}\)`], answer: 0,
     solution: R`<p>\(v=(t-1)(t-5)\); it changes sign at \(t=1\) and \(t=5\). With \(F(t)=\frac{t^3}{3}-3t^2+5t\), \(x(t)=4+F(t)\).</p><p>Candidates: \(x(0)=4\), \(x(1)=\frac{19}{3}\), \(x(5)=4-\frac{25}{3}=-\frac{13}{3}\), \(x(6)=-2\). Farthest left: \(t=5\).</p><p>\(t=3\) is where \(v\) is smallest, not where \(x\) is smallest. \(-\frac{25}{3}\) forgets \(x(0)=4\).</p>` },
   { id: 'pm3', topic: 'motion', calc: false,
-    stem: R`For the same particle, \(v(t)=t^2-6t+5\) on \(0<t<6\): on which intervals is the particle speeding up?`,
+    stem: R`For the same particle, \(v(t)=t^2-6t+5\) on \(0\lt t\lt 6\): on which intervals is the particle speeding up?`,
     choices: [R`\((1,3)\) and \((5,6)\)`, R`\((3,6)\)`, R`\((0,1)\) and \((3,5)\)`, R`\((1,5)\)`], answer: 0,
     solution: R`<p>\(a(t)=2t-6\): negative before 3, positive after.</p><p>\(v<0\) on \((1,5)\), \(v>0\) on \((0,1)\) and \((5,6)\). Same signs: \((1,3)\) (both −) and \((5,6)\) (both +).</p><p>\((3,6)\) is where \(a>0\), but that's "velocity increasing", not "speed increasing".</p>` },
   { id: 'pm4', topic: 'motion', calc: true,
